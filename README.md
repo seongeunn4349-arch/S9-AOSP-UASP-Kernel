@@ -30,6 +30,37 @@ Includes full DWC3 Bulk Stream, `f_tcm`, `f_fs`, and `target_core` fixes so both
 
 ---
 
+## Supported Disk Image Formats (Verified 6/6 on S9)
+
+All 6 formats in `ISOdroid` are verified on Galaxy S9 (`blkid` filesystem header check passed):
+
+| Format | Tool Used on Device | Windows Explorer | Linux / macOS | Notes |
+| :--- | :--- | :---: | :---: | :--- |
+| **exFAT** (`exfat`) | `mkfs.exfat` | Direct mount | Direct mount | Best for >4GB files & cross-platform |
+| **FAT32** (`vfat32`) | `newfs_msdos` / `mkfs.vfat` | Direct mount | Direct mount | Best for UEFI / BIOS boot & max compatibility |
+| **NTFS** (`ntfs`) | `mkfs.ntfs` (`-F -f`) | Direct mount | Read/Write | Native Windows filesystem |
+| **ext4** (`ext4`) | `mkfs.ext4` / `mke2fs` | Disk Mgmt / WSL | Direct mount | Native Linux filesystem |
+| **F2FS** (`f2fs`) | `make_f2fs` / `mkfs.f2fs` | Disk Mgmt / WSL | Direct mount | Flash-friendly Linux / Android filesystem |
+| **RAW** (`none`) | `truncate` | Prompt to format | Partition manually | Unformatted blank disk image |
+
+---
+
+## Changelog & Bug Fixes
+
+### `v1.1-beta`
+- **Fixed F2FS tool detection (`probe_fs_tools.sh`)**: Added `make_f2fs` detection (LineageOS/AOSP binary name on S9) — previously showed `F2FS` as unsupported (`no-tool`) in Settings even though `make_f2fs` worked.
+- **Fixed ADB auto-recovery on gadget OFF (`turn_off_gadget.sh`)**: Removed `svc usb setFunctions mtp` that was overwriting `adb` and forcing a cable replug; now restores `ffs.adb` and reconnects ADB automatically after turning off both BOT and UASP.
+- **Fixed BOT composite link conflict (`turn_on_gadget.sh`)**: Cleared stale Samsung composite links (`mtp.0`, `acm.0`, etc.) in BOT mode as well as UASP mode for a clean USB 3.1 SuperSpeed (`0x1d6b:0x0104`, `bcdUSB=0x0310`) connection.
+- **Fixed UASP force-eject (`force_eject_item.sh`)**: Aligned with `eject_item.sh` to cleanly disable `tpgt_1` + wait 1s before LUN cleanup.
+- **Fixed transport mode mismatch (`SettingsScreen.kt`, `mount_item.sh`)**: Locked the `USB transport` picker while the USB gadget is active, and added live BOT/UASP auto-detection in `mount_item.sh`.
+- **Fixed Android 17+ FUSE path validation (`validate_path.sh`)**: Translated `/sdcard/*` and `/storage/emulated/0/*` to `/data/media/0/*`.
+- **Verified**: Passed full automated E2E test (`BOT ON → Mount → Eject → OFF → ADB auto-recovery → UASP ON → Mount → Eject → OFF → ADB auto-recovery`) with **zero** Windows storage warnings (Event 129/153/51).
+
+### `v1.0-beta`
+- Initial Galaxy S9 (`starlte`) AOSP/GSI kernel `#45` with UASP (`f_tcm`), DWC3 Bulk Stream fixes, QD=16 pipelining, 4K optimizations, and `ISOdroid` dual-mode (BOT + UASP) APK.
+
+---
+
 ## Compatibility & Warnings
 
 - **Supported Device**: Samsung Galaxy S9 (`starlte`, Exynos 9810) running **AOSP / LineageOS / GSI** ROMs only.

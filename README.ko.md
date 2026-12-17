@@ -30,6 +30,37 @@ Windows에서 **삼성 USB 드라이버(`ssudbus2.sys`)를 삭제하지 않고�
 
 ---
 
+## 지원 디스크 이미지 포맷 (S9 실기기 6종 전수 검증 완료)
+
+`ISOdroid`의 6가지 포맷 모두 갤럭시 S9에서 실제 생성 및 `blkid` 파일시스템 헤더 검증을 통과했습니다.
+
+| 포맷 | 기기 내 사용 도구 | Windows 탐색기 | Linux / macOS | 비고 |
+| :--- | :--- | :---: | :---: | :--- |
+| **exFAT** (`exfat`) | `mkfs.exfat` | 바로 인식 | 바로 인식 | 4GB 이상 대용량 파일 및 범용 추천 |
+| **FAT32** (`vfat32`) | `newfs_msdos` / `mkfs.vfat` | 바로 인식 | 바로 인식 | UEFI / BIOS 부팅 및 최고 호환성 |
+| **NTFS** (`ntfs`) | `mkfs.ntfs` (`-F -f`) | 바로 인식 | 읽기/쓰기 | Windows 기본 파일시스템 |
+| **ext4** (`ext4`) | `mkfs.ext4` / `mke2fs` | 디스크 관리 / WSL | 바로 인식 | Linux 기본 파일시스템 |
+| **F2FS** (`f2fs`) | `make_f2fs` / `mkfs.f2fs` | 디스크 관리 / WSL | 바로 인식 | 플래시 친화적 Linux / Android 파일시스템 |
+| **RAW** (`none`) | `truncate` | 포맷 팝업 표시 | 직접 파티션 | 미포맷 빈 디스크 이미지 |
+
+---
+
+## 변경 이력 및 버그 수정 내역
+
+### `v1.1-beta`
+- **F2FS 도구 미감지 버그 수정 (`probe_fs_tools.sh`)**: LineageOS/AOSP 기기에서 `mkfs.f2fs` 대신 `make_f2fs`가 설치되어 있어 설정 화면에 F2FS가 미지원(`no-tool`)으로 표시되던 버그 수정 → 6종 모두 정상 지원 표시.
+- **가젯 OFF 시 ADB 자동 복구 실패 수정 (`turn_off_gadget.sh`)**: 종료 시 `svc usb setFunctions mtp`가 `adb` 설정을 덮어써서 케이블을 재연결해야 했던 문제 제거 → BOT/UASP 모두 토글 OFF 즉시 케이블 재연결 없이 ADB 자동 복구.
+- **BOT 모드 삼성 복합 링크 충돌 수정 (`turn_on_gadget.sh`)**: BOT 모드에서도 기존 삼성 복합 링크(`mtp.0`, `acm.0` 등)를 깔끔하게 정리해 순수 USB 3.1 SuperSpeed(`0x1d6b:0x0104`, `bcdUSB=0x0310`)로 동작하도록 수정.
+- **UASP 강제 추출 정리 보강 (`force_eject_item.sh`)**: `eject_item.sh`와 동일하게 `tpgt_1` 비활성화 + 1초 대기 후 LUN 정리하도록 통일.
+- **전송 모드 불일치 방지 (`SettingsScreen.kt`, `mount_item.sh`)**: USB 가젯이 켜진 상태에서는 `USB transport` 변경을 잠그고, `mount_item.sh`에서도 현재 활성화된 BOT/UASP 링크를 자동 감지하도록 보강.
+- **Android 17+ FUSE 경로 검증 일관화 (`validate_path.sh`)**: `/sdcard/*`, `/storage/emulated/0/*` 경로를 `/data/media/0/*`로 변환해 검증.
+- **실기기 자동화 검증 완료**: `BOT ON → 마운트 → 추출 → OFF → ADB 자동복구 → UASP ON → 마운트 → 추출 → OFF → ADB 자동복구` 전 과정 통과, Windows 이벤트 로그 경고(Event 129/153/51) **0건** 확인.
+
+### `v1.0-beta`
+- 갤럭시 S9 (`starlte`) AOSP/GSI 커널 `#45` (UASP `f_tcm` + DWC3 Bulk Stream 수정 + QD=16 파이프라이닝 + 4K 최적화) 및 `ISOdroid` BOT/UASP 듀얼 모드 앱 최초 배포.
+
+---
+
 ## 호환성 및 주의사항
 
 - **지원 기기**: Samsung Galaxy S9 (`starlte`, Exynos 9810) **AOSP / LineageOS / GSI** 롬 전용
