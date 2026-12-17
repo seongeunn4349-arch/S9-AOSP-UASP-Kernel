@@ -64,6 +64,7 @@ All 6 formats in `ISOdroid` are verified on Galaxy S9 (`blkid` filesystem header
 ## Compatibility & Warnings
 
 - **Supported Device**: Samsung Galaxy S9 (`starlte`, Exynos 9810) running **AOSP / LineageOS / GSI** ROMs only.
+  - **Android 16 (API 36) & Android 17 (API 37) Supported**: Built with full modern Android backports (`CONFIG_BPF_SYSCALL`, `CONFIG_CGROUP_BPF`, `CONFIG_BPF_LSM`, `CONFIG_ANDROID_BINDERFS`, `CONFIG_EROFS_FS`, `CONFIG_F2FS_FS`, `CONFIG_FUSE_FS`, `CONFIG_OVERLAY_FS`, `KernelSU-Next v3.4.2`, `SuSFS`). Live-verified on **Android 17 (API 37, LineageOS 24 GSI)** including **Multi-LUN** (2+ simultaneous disks) in both BOT & UASP modes.
   - Do **NOT** flash on One UI ROMs or other devices.
 - **Root Required**: **Yes** (KernelSU-Next v3.4.2 built-in / Magisk supported).
 - **Backup First**: Always back up your existing `boot.img` via TWRP or `dd` before flashing.

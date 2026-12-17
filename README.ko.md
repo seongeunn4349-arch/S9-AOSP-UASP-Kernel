@@ -64,6 +64,7 @@ Windows에서 **삼성 USB 드라이버(`ssudbus2.sys`)를 삭제하지 않고�
 ## 호환성 및 주의사항
 
 - **지원 기기**: Samsung Galaxy S9 (`starlte`, Exynos 9810) **AOSP / LineageOS / GSI** 롬 전용
+  - **Android 16 (API 36) & Android 17 (API 37) 완벽 지원**: 최신 안드로이드 필수 커널 기능(`CONFIG_BPF_SYSCALL`, `CONFIG_CGROUP_BPF`, `CONFIG_BPF_LSM`, `CONFIG_ANDROID_BINDERFS`, `CONFIG_EROFS_FS`, `CONFIG_F2FS_FS`, `CONFIG_FUSE_FS`, `CONFIG_OVERLAY_FS`, `KernelSU-Next v3.4.2`, `SuSFS`)이 모두 포함되어 있으며, **실제 Android 17 (API 37, LineageOS 24 GSI)** 환경에서 BOT/UASP 단일 및 **멀티 LUN(2개 동시 마운트)**까지 검증 완료되었습니다.
   - One UI 순정/커스텀 롬이나 다른 기기에는 플래싱하지 마세요.
 - **루팅 필요**: **필수** (KernelSU-Next v3.4.2 내장 / Magisk 지원)
 - **플래싱 전 필수**: TWRP 또는 `dd`로 기존 `boot.img`를 반드시 백업한 뒤 플래싱하세요.
