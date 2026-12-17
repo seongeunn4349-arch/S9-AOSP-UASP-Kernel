@@ -1,9 +1,9 @@
 > [English](README.md) | **한국어**
 
-# Galaxy S9 (`starlte`) AOSP / GSI UASP + BOT 초고속 USB 커널 & ISOdroid (Beta)
+# Galaxy S9 (`starlte`) AOSP / GSI UASP + BOT 초고속 USB 커널 & ISOdroid (Stable)
 
-> [!WARNING]
-> **베타(Beta) 버전 안내**: 본 커널과 앱은 현재 **베타(Beta)** 단계로, 사용 환경(롬·PC·USB 컨트롤러 등)에 따라 아직 자잘한 버그나 예기치 않은 동작이 발생할 수 있습니다. 플래싱 및 디스크 포맷 전 반드시 기존 `boot.img`와 중요 데이터를 백업한 뒤 본인 책임하에 사용해 주세요.
+> [!NOTE]
+> **안정 버전 (`v1.1.0` Stable)**: Galaxy S9 (`starlte`, Android 17 / API 37) 실기기에서 **6종 포맷 전수 테스트**, **BOT/UASP 양쪽 최대 16 LUN 동시 마운트**, Windows 빠른 포맷, 가젯 OFF 시 ADB 자동 복구까지 Windows 이벤트 로그 경고 0건·BSOD 0건으로 검증 완료되었습니다. 모든 커스텀 커널과 마찬가지로 플래싱 전 기존 `boot.img` 백업을 권장합니다.
 
 Samsung Galaxy S9 (`starlte`, Exynos 9810, Linux `4.9.337-ies`)용 **AOSP / LineageOS / GSI** 커널 및 **ISOdroid (BOT + UASP 듀얼 모드)** 패키지입니다.
 

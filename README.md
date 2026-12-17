@@ -1,9 +1,9 @@
 > **English** | [한국어](README.ko.md)
 
-# Galaxy S9 (`starlte`) AOSP / GSI UASP + BOT High-Speed USB Kernel & ISOdroid (Beta)
+# Galaxy S9 (`starlte`) AOSP / GSI UASP + BOT High-Speed USB Kernel & ISOdroid (Stable)
 
-> [!WARNING]
-> **Beta Release**: This kernel and app are currently in **Beta** and may still contain minor bugs or compatibility issues depending on your ROM, PC, or USB host controller. Always back up your existing `boot.img` and important data before flashing or formatting. Use at your own risk.
+> [!NOTE]
+> **Stable Release (`v1.1.0`)**: Verified on Galaxy S9 (`starlte`, Android 17 / API 37) across **all 6 disk formats**, **up to 16 simultaneous LUNs** in both BOT and UASP modes, Windows quick format, and automatic ADB recovery with zero Windows storage warnings or BSOD. As with any custom kernel, please back up your existing `boot.img` before flashing.
 
 AOSP / LineageOS / GSI kernel and **ISOdroid (BOT + UASP Dual-Mode)** package for **Samsung Galaxy S9 (`starlte`, Exynos 9810, Linux `4.9.337-ies`)**.
 
