@@ -23,10 +23,14 @@ Windows에서 **삼성 USB 드라이버(`ssudbus2.sys`)를 삭제하지 않고�
 
 ## 실측 성능 (Galaxy S9 `starlte`, UFS 2.1, USB 3.1 Gen1 5Gbps, Windows)
 
-| 모드 | SEQ1M 읽기 | SEQ1M 쓰기 | RND4K Q1T1 읽기 / 쓰기 | 비고 |
-| :--- | :---: | :---: | :---: | :--- |
-| **BOT (`f_mass_storage`, 기본값)** | **408 ~ 416 MB/s** | **219 ~ 225 MB/s** | **26.91 / 25.44 MB/s** | USB 5Gbps & UFS 2.1 풀스피드, BIOS/UEFI ISO 부팅 호환 |
-| **UASP (`f_tcm`, 패치 `#43~#45`)** | **340+ MB/s** | **226+ MB/s** | 14+ / 11+ MB/s | QD=16 파이프라이닝, 8워커, 빅코어 고정, Windows 포맷 정상 |
+| 모드 | SEQ1M Q8T1 (읽기 / 쓰기) | SEQ1M Q1T1 (읽기 / 쓰기) | **RND4K Q32T1 (읽기 / 쓰기)** | RND4K Q1T1 (읽기 / 쓰기) | 추천 용도 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **BOT (`f_mass_storage`, 기본값)** | **415.03 / 225.97 MB/s** | **384.07 / 233.13 MB/s** | 27.32 / 27.34 MB/s | **27.18 / 27.19 MB/s** | 최고 순차 읽기(USB 5Gbps 한계) · BIOS/UEFI ISO 부팅 |
+| **UASP (`f_tcm`, 커널 `#45`)** | 236.24 / **230.00 MB/s** | 154.59 / 222.48 MB/s | **84.89 / 74.96 MB/s (BOT 대비 3.1배!)** | 24.31 / 26.38 MB/s | 다중 큐 4K 랜덤 I/O(가상머신·OS·앱 실행) · 230 MB/s 쓰기 |
+
+| BOT (`f_mass_storage`) | UASP (`f_tcm`, 커널 `#45`) |
+| :---: | :---: |
+| ![BOT CrystalDiskMark](images/bench_bot.png) | ![UASP CrystalDiskMark](images/bench_uasp.png) |
 
 ---
 

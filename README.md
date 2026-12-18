@@ -23,10 +23,14 @@ Includes full DWC3 Bulk Stream, `f_tcm`, `f_fs`, and `target_core` fixes so both
 
 ## Benchmarks (Galaxy S9 `starlte`, UFS 2.1, USB 3.1 Gen1 5Gbps, Windows)
 
-| Mode | SEQ1M Read | SEQ1M Write | RND4K Q1T1 Read / Write | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| **BOT (`f_mass_storage`, Default)** | **408 ~ 416 MB/s** | **219 ~ 225 MB/s** | **26.91 / 25.44 MB/s** | Full USB 5Gbps & UFS 2.1 ceiling, BIOS/UEFI ISO boot |
-| **UASP (`f_tcm`, Patch `#43~#45`)** | **340+ MB/s** | **226+ MB/s** | 14+ / 11+ MB/s | QD=16 pipelining, 8 big-core workers, Windows Format OK |
+| Mode | SEQ1M Q8T1 (R / W) | SEQ1M Q1T1 (R / W) | **RND4K Q32T1 (R / W)** | RND4K Q1T1 (R / W) | Best For |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **BOT (`f_mass_storage`, Default)** | **415.03 / 225.97 MB/s** | **384.07 / 233.13 MB/s** | 27.32 / 27.34 MB/s | **27.18 / 27.19 MB/s** | Peak sequential read & BIOS/UEFI ISO boot |
+| **UASP (`f_tcm`, Kernel `#45`)** | 236.24 / **230.00 MB/s** | 154.59 / 222.48 MB/s | **84.89 / 74.96 MB/s (3.1× BOT!)** | 24.31 / 26.38 MB/s | High-QD random 4K I/O (OS/VM/apps) & 230 MB/s write |
+
+| BOT (`f_mass_storage`) | UASP (`f_tcm`, Kernel `#45`) |
+| :---: | :---: |
+| ![BOT CrystalDiskMark](images/bench_bot.png) | ![UASP CrystalDiskMark](images/bench_uasp.png) |
 
 ---
 
